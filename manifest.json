@@ -34,7 +34,7 @@
     "极简"
   ],
   "distribution": {
-    "artifact": "dist/echo-fantasy-theme-1.4.4.echomod",
+    "artifact": "echo-fantasy-theme-1.4.4.echomod",
     "sha256": "07a98781c89fbceca25baec6fa3aba7d1372718fb623184ba0a88b637b01ecca"
   }
 }
