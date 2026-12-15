@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "id": "echo-fantasy-theme",
   "name": "梦幻 · Echo Fantasy",
-  "version": "1.4.4",
-  "description": "午夜深蓝、安静克制的梦幻主题。纯色底景，零常驻开销。",
+  "version": "1.6.0",
+  "description": "午夜、紫雾、深海三套配色；浅色按同一底景转浅。星空底景，零常驻开销。",
   "author": "尹东安",
   "license": "MIT",
   "icon": "icon.svg",
@@ -32,9 +32,5 @@
     "梦幻",
     "深蓝",
     "极简"
-  ],
-  "distribution": {
-    "artifact": "echo-fantasy-theme-1.4.4.echomod",
-    "sha256": "07a98781c89fbceca25baec6fa3aba7d1372718fb623184ba0a88b637b01ecca"
-  }
+  ]
 }

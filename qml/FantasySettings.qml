@@ -32,7 +32,7 @@ ColumnLayout {
 
     Label {
         Layout.fillWidth: true
-        text: qsTr("安静的深蓝夜色。底景是纯色，调色板见 Palette.js。")
+        text: qsTr("三套底景配色，浅色会沿用同一套颜色并转浅。底景是星空，零常驻开销。")
         wrapMode: Text.WordWrap
         font: Theme.font(12, Theme.regularWeight)
         color: Theme.floatingSecondaryText
@@ -64,7 +64,7 @@ ColumnLayout {
                     border.width: root.preset === card.modelData ? 2 : 1
                     border.color: root.preset === card.modelData
                                   ? "#DCE8FF"
-                                  : (Theme.store.dark ? "#2EFFFFFF" : "#24202844")
+                                  : (Theme.store.dark ? "#2EFFFFFF" : "#2420304A")
 
                     gradient: Gradient {
                         GradientStop { position: 0.0; color: Palette.cardTop(card.modelData) }
@@ -149,7 +149,7 @@ ColumnLayout {
     Label {
         Layout.fillWidth: true
         Layout.topMargin: 4
-        text: qsTr("切换系统深浅色时使用晨曦配色；播放条始终为纯色、上方圆角，位置随主题固定。")
+        text: qsTr("浅色时午夜转浅蓝、紫雾转浅紫、深海转浅青，底栏比侧栏再深一档；播放条始终为纯色、上方圆角，位置随主题固定。")
         wrapMode: Text.WordWrap
         font: Theme.font(11, Theme.regularWeight)
         color: Theme.floatingSecondaryText

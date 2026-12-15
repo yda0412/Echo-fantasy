@@ -4,12 +4,12 @@ import EchoMusic.Theme
 import EchoMusic.PluginSdk
 import "Palette.js" as Palette
 
-// 主背景：一层纯色 + 一层可选压暗 + 两条侧栏阴影。
+// 主背景：一层纯色兜底 + 一张静态星空底图 + 可选压暗 + 两条侧栏阴影。
 //
+// 星空/晨曦是打包进 assets/ 的静态图片（深色和浅色都按 preset 各一张），
+// 不是 QML 里的逐帧星星动画。这样底景有星空层次，但窗口空闲时依然不重绘。
 // 历史教训：早期这里是 3 团呼吸的柔光 + 84 颗闪烁的星 + 6 个漂浮的梦尘
-// （约 91 个无限循环动画）。Qt Quick 每帧都要重新求值动画、重建整窗场景图
-// 并提交约 100 次半透明 draw call，在 180 Hz 屏上常驻 0.7 个 CPU 核。
-// 改成纯色后整窗只在内容变化时重绘，空闲 CPU 约 3%。
+// （约 91 个无限循环动画），在 180 Hz 屏上常驻 0.7 个 CPU 核。
 Item {
     id: root
 
@@ -19,18 +19,30 @@ Item {
 
     readonly property var s: configuration.values || ({})
     readonly property string preset: Palette.preset(root.s.preset)
+    readonly property bool dark: Theme.store.dark
     readonly property real shade: Math.max(0, Math.min(1, Number(root.s.shade !== undefined ? root.s.shade : 24) / 100))
+    readonly property string backgroundFile: Palette.backgroundImage(root.preset, root.dark)
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.store.dark ? Palette.background(root.preset) : "#EDE8F7"
+        color: root.dark ? Palette.background(root.preset) : Theme.main
+    }
+
+    // 星空底图：静态资源，只在窗口尺寸/主题切换时重新铺设。
+    Image {
+        anchors.fill: parent
+        source: Qt.resolvedUrl("../assets/" + root.backgroundFile)
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        cache: true
+        smooth: true
     }
 
     // 压暗，保证前景文字可读。静态图层，只有拖滑杆时才重绘。
     Rectangle {
         anchors.fill: parent
-        color: Theme.store.dark ? "#000000" : "#FFFFFF"
-        opacity: Theme.store.dark ? root.shade * 0.6 : root.shade * 0.12
+        color: root.dark ? "#000000" : "#FFFFFF"
+        opacity: root.dark ? root.shade * 0.6 : root.shade * 0.12
     }
 
     // 侧栏右缘的扩散阴影：从分隔线向右渐隐。
@@ -42,7 +54,7 @@ Item {
         source: Qt.resolvedUrl("../assets/shadow-sidebar-right.png")
         fillMode: Image.Stretch
         smooth: true
-        opacity: Theme.store.dark ? 0.3 : 0.25
+        opacity: root.dark ? 0.3 : 0.25
         z: 10
     }
 
@@ -55,7 +67,7 @@ Item {
         source: Qt.resolvedUrl("../assets/shadow-sidebar-corner.png")
         fillMode: Image.Stretch
         smooth: true
-        opacity: Theme.store.dark ? 0.32 : 0.25
+        opacity: root.dark ? 0.32 : 0.25
         z: 10
     }
 }

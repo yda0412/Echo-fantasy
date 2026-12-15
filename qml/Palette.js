@@ -2,7 +2,8 @@
 
 // 梦幻主题的唯一调色板。
 // FantasyBackground / FantasySidebar / FantasyPlayerBar / FantasySettings
-// 都从这里取色，改一处即可；配色只影响深色模式，浅色统一走 Theme。
+// 都从这里取深色模式的私有色；浅色的预设色由 entry.mjs 的 resolve()
+// 交给宿主 Theme.*，这里只负责深浅两套底图的文件名。
 var PRESETS = ["midnight", "violet", "ocean"];
 
 var DARK = {
@@ -25,6 +26,11 @@ function _pick(map, value) {
 
 function background(value) {
     return _pick(DARK.background, value);
+}
+
+// 底图文件名：午夜/紫雾/深海各有一张深色星空图和一张浅色晨曦图。
+function backgroundImage(value, dark) {
+    return "bg-" + preset(value) + (dark ? "-dark.jpg" : "-light.jpg");
 }
 
 function sidebar(value) {

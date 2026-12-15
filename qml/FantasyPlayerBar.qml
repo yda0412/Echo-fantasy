@@ -25,6 +25,19 @@ Item {
     readonly property color barColor: root.dark ? Palette.player(root.s.preset) : Theme.player
     readonly property color panelColor: root.dark ? Palette.sidebar(root.s.preset) : Theme.sidebar
 
+    // 主界面的 PlayerBar.lyricStyle 为 false；播放页底部那条控制条为 true。
+    // 播放页不画自己的底栏底色，让控件直接浮在页面背景上（与原版一致）。
+    // 宿主没有在 SDK 里暴露这个标记，只能沿 parent 链找 PlayerBar 的属性。
+    readonly property bool onPlaybackPage: {
+        var node = root.parent;
+        for (var depth = 0; depth < 8 && node; ++depth) {
+            if (node.lyricStyle !== undefined)
+                return node.lyricStyle === true;
+            node = node.parent;
+        }
+        return false;
+    }
+
     // 左下圆角外侧的三角空隙：用侧栏色垫底，圆弧外不再露出主背景。
     Rectangle {
         anchors.left: parent.left
@@ -35,6 +48,7 @@ Item {
         height: root.cornerRadius
         color: root.panelColor
         transform: Translate { y: -root.barOffsetY }
+        visible: !root.onPlaybackPage
     }
 
     Rectangle {
@@ -47,6 +61,7 @@ Item {
         radius: root.cornerRadius
         color: root.barColor
         transform: Translate { y: -root.barOffsetY }
+        visible: !root.onPlaybackPage
 
         // 右下角保持直角。
         Rectangle {
