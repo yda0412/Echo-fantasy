@@ -32,5 +32,9 @@
     "梦幻",
     "深蓝",
     "极简"
-  ]
+  ],
+  "distribution": {
+    "artifact": "https://github.com/yda0412/Echo-fantasy/releases/download/echo-fantasy-theme-1.6.0/echo-fantasy-theme-1.6.0.echomod",
+    "sha256": "85b7cd6629e52ee7573722b0554f2e6a42ee5f5607c1d7db0c15c7032f7d6661"
+  }
 }
